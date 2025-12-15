@@ -1,0 +1,92 @@
+<html>
+<head>
+<title>BTC Price App by Harsha Patil</title>
+<style>
+    *{
+          text-align:center;
+          margin:auto;
+          font-family:Comic Sans MS;
+     }
+h1{
+       font-size:50px;
+}
+  body{
+             background-color: #f0ece2;
+           }
+ .fc{
+             border:groove;
+            padding:2%;
+            width:60%;
+            border-radius:30px;
+           background-color:#dfd3c3;
+            
+           
+    }
+ input[type=radio]{
+                               height:0.5em;
+                               width:2%;
+                                margin-left:50px;
+                                font-size:40px;
+                         }
+#msg{
+               margin-top:50px;
+              font-size:40px;
+}
+.btn{
+         background-color:#c7b198;
+        color:#ffffff;
+         border-radius:10px;
+         font-size:30px;
+    }
+.radio-text{
+                     font-size:40px;
+              }
+</style>
+</head>
+<body>
+<h1>Live BTC Price App </h1>
+<br/>
+<div class="fc">
+<form onsubmit="show()">
+<div class="radio-text">
+   <input type="radio"    name="currency"  id="usd"    checked=true/>USD
+    <input type="radio"    name="currency"  id="gbp"/>GBP
+    <input type="radio"    name="currency"  id="eur"/>EUR
+    <input type="radio"    name="currency"  id="inr"/>INR
+</div>
+<br/></br>
+<input type="submit" value="Get Price" class="btn"/>
+
+</form>
+</div>
+<h2 id="msg"></h2>
+<script>
+     function show(){
+                                  event.preventDefault();
+                                  let msg=document.getElementById("msg");
+                                 let usd=document.getElementById("usd");
+                                 let gbp=document.getElementById("gbp");
+                                 let eur=document.getElementById("eur");
+                                 let inr=document.getElementById("inr");
+          
+                               let curr = "";
+                               
+                              if(usd.checked)            curr = "usd";
+                              else if(gbp.checked)    curr = "gbp";
+                              else if(eur.checked)     curr = "eur";
+                              else                               curr = "inr";
+
+                               let url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=" + curr;
+                             fetch(url)
+                             .then(res => res.json())
+                             .then(data => {
+                                       msg.innerHTML= "BTC Price: " + data.bitcoin[curr];
+                                })
+                             .catch(err =>{
+                                       msg.innerHTML="issue" + err;
+                               });
+     }
+
+</script>
+</body>
+</html>
